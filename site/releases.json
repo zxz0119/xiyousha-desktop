@@ -1,0 +1,42 @@
+[
+  {
+    "tag_name": "v0.14.0",
+    "name": "西游杀 v0.14.0｜时空大乱斗与三端更新",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-11-08T08:44:20Z",
+    "body": "# 西游杀 v0.14.0\r\n\r\n电脑版、安卓版和 Windows／Linux x64 开服器配套更新。\r\n\r\n- **经典模式**支持同版本电脑和安卓手机联机，含手机席位的房间最多 8 人。\r\n- **时空大乱斗是单机模式**。安卓版新开局支持 **3～8 人**，电脑版支持 **3～12 人**，由一名玩家和 AI 同桌。\r\n- 新增 49 名人物、55 种共 131 张手牌，以及独立牌库、存档、战绩与对局记录。\r\n- 时空模式新增人物语音。经典与时空共用击杀特效和播报，并支持导出带对局语音的视频。\r\n\r\n## 下载\r\n\r\n- Windows 游戏 x64 安装包及原更新签名。latest.json 供 Windows 游戏自动更新使用。\r\n- 独立 Windows x64 开服器和 Linux x64/glibc 开服器。Linux 解压后运行 ./manage.sh。\r\n- [安卓版 ARM64 APK（夸克网盘）](https://pan.quark.cn/s/7b98d60e6ce2?pwd=Jd1Z)，采用手动覆盖更新。\r\n- 附件 SHA-256 见 SHA256SUMS.txt。游戏、安卓与开服器联机时请使用相同版本。\r\n\r\nGood哥制作 · 非官方、非商业的独立个人作品 · 免费提供，禁止售卖。素材权利与鸣谢见公开 README。\r\n",
+    "assets": [
+      {
+        "name": "latest.json",
+        "size": 1913,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/latest.json"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 488,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/SHA256SUMS.txt"
+      },
+      {
+        "name": "xiyousha-server_0.14.0_linux_x64.tar.gz",
+        "size": 44710973,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/xiyousha-server_0.14.0_linux_x64.tar.gz"
+      },
+      {
+        "name": "xiyousha-server_0.14.0_x64-setup.exe",
+        "size": 50001060,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/xiyousha-server_0.14.0_x64-setup.exe"
+      },
+      {
+        "name": "xiyousha_0.14.0_x64-setup.exe",
+        "size": 266699055,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/xiyousha_0.14.0_x64-setup.exe"
+      },
+      {
+        "name": "xiyousha_0.14.0_x64-setup.exe.sig",
+        "size": 440,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/xiyousha_0.14.0_x64-setup.exe.sig"
+      }
+    ]
+  }
+]
