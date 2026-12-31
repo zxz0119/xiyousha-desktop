@@ -1,41 +1,37 @@
 [
   {
-    "tag_name": "v0.14.0",
-    "name": "西游杀 v0.14.0｜时空大乱斗与三端更新",
+    "tag_name": "v0.14.1",
+    "published_at": null,
+    "html_url": "https://github.com/zxz0119/xiyousha-desktop/releases/tag/v0.14.1",
+    "name": "西游杀 v0.14.1｜金鼓迎春 · 元旦新年版",
+    "body": "## v0.14.1 更新\n\n**金鼓迎春 · 2027 元旦新年版**\n\n两个人就能开桌。在经典模式里，一人用电脑、一人用安卓，建一间「1V1 单挑」房就能对战。想先练手，经典模式和时空大乱斗都可以单机挑战 AI。\n\n### 1V1 单挑怎么玩\n\n- 双方各从三名候选人物中选一名，各拿四张起始手牌。随机决定先后手，先手首回合少摸一张，击败对手即获胜。单挑不分身份。\n- 经典联机单挑需要两名真人，支持房主直连和独立开服器。经典单挑移除「身份互换」「心灵控制」，大乱斗单挑移除「身份互换」「通灵术」。\n- 多人身份局仍按原来的人数开局。纯电脑局 3～12 人，安卓单机或有安卓玩家的房间 3～8 人，人数包括 AI。**时空大乱斗只支持单机。**\n\n### 新手教程与牌桌\n\n- 在主页打开「新手教程」，跟着亮框练习出攻、防御、判定、多目标选择、联机和录像导出。共 8 节，电脑和安卓的新旧牌桌都可练习。教程进度单独保存，不计战绩。教程房间仅供离线练习。\n- 多目标按点选顺序编号，撤选后自动重排。修复双攻确认、攻击附加切换、附体与往生咒操作区遮挡，调整唐僧回血和七星宝剑的操作提示。\n- 安卓优化横屏手牌、响应区和安全区，经典旧牌桌恢复对手装备和判定栏。电脑修正选将与结算时的人物卡比例。两端减少击杀特效在实战和录像中的裁切。\n\n### 时空大乱斗的新牌与规则\n\n- 新增方块技能牌「全军覆灭」。生效后，直到自己下回合开始前，任何手牌都可以当「受」使用或打出。\n- 四件新武器配有报牌语音。「圣光之龙枪」让红色攻需要两张受才能闪避。「石中灵剑」让黑色攻最多指定两个目标。「紫星法杖」可在判定生效前用一张手牌替换判定牌。「落影追魂」让你用技能牌对其他玩家造成伤害时可以立即摸一张牌。\n- 去掉 11 张重复的红桃牌，保留对应梅花牌。默认多人牌堆为 60 种、125 张，单挑为 58 种、123 张。旧存档和录像沿用原来的牌堆与结算规则，体验新牌请新开一局。\n- 「恐惧」可以把攻转回出攻者。「起床了」允许在弃牌阶段结束后再进行一个出牌阶段，刷新出攻次数，每回合限一次的技能仍受限制。「情书」效果首次抽牌会排除同名牌。\n- 七星宝剑允许连续出攻，三昧真火可指定任意存活角色，包括自己。通灵术复活后可查看自己的胜利归属。修复没有有效击杀者时真经减少的问题。\n- 经典模式和开服器改进 AI 的敌我判断，减少长局误伤。大乱斗 AI 会考虑剩余出攻次数和额外出牌阶段。\n\n### 录像导出\n\n- 快速分享可选「极速」720p、24 帧/秒。默认「标准」和「完整」均为 1080p、30 帧/秒，完整档保留更细致的动画。\n- 电脑显示预计耗时。安卓优化音频处理和连续导出，生成视频时请保持应用在前台。\n\n### 对战与 AI 修复\n\n- 经典和时空的 AI 会结合剩余伤害、可用防御和复活后的胜利归属选择出牌。优化七星宝剑留用、追击、救援和额外出牌阶段的判断。\n- 修复反制后原选牌区已经为空时，金刚镯或紫金葫芦可能中断对局的问题。改善时空多人局在牌堆将尽时反复换装、摸回同一张牌的情况。\n- 第一次进入默认打开经典西游杀。切换后，下次启动会回到上次选择的模式。\n\n### 下载与升级\n\n**联机前请一起更新游戏、房主和所用开服器。** 0.14.0 与 0.14.1 不能同房。早期同号的 0.14.1 测试包可能缺少单挑功能，检查更新也可能不会提示，请备份存档并手动安装本次新年版。\n\n- Windows 玩家选择 `xiyousha_0.14.1_x64-setup.exe`。只玩游戏无需安装开服器，也不用下载签名文件。\n- 安卓玩家从[夸克网盘](https://pan.quark.cn/s/7b98d60e6ce2?pwd=Jd1Z)下载本次 ARM64 APK。请保留原应用，使用同一签名的新版覆盖安装。\n- 自行开服请下载 Windows x64 开服器 `xiyousha-server_0.14.1_x64-setup.exe`。升级前请等对局结束，停服并备份配置。本次仅发布 Windows 开服器。\n\n[项目主页](https://zxz0119.github.io/xiyousha-desktop/) · [问题反馈](https://docs.qq.com/form/page/DYUVacFVFQm10dkJm) · [素材来源与权利联系](https://github.com/zxz0119/xiyousha-desktop#关于卡牌资料与权利声明)\n\nGood哥制作 · 非官方、非商业的独立个人作品 · 免费提供，禁止售卖。",
     "draft": false,
     "prerelease": false,
-    "published_at": "2026-11-08T08:44:20Z",
-    "body": "# 西游杀 v0.14.0\r\n\r\n电脑版、安卓版和 Windows／Linux x64 开服器配套更新。\r\n\r\n- **经典模式**支持同版本电脑和安卓手机联机，含手机席位的房间最多 8 人。\r\n- **时空大乱斗是单机模式**。安卓版新开局支持 **3～8 人**，电脑版支持 **3～12 人**，由一名玩家和 AI 同桌。\r\n- 新增 49 名人物、55 种共 131 张手牌，以及独立牌库、存档、战绩与对局记录。\r\n- 时空模式新增人物语音。经典与时空共用击杀特效和播报，并支持导出带对局语音的视频。\r\n\r\n## 下载\r\n\r\n- Windows 游戏 x64 安装包及原更新签名。latest.json 供 Windows 游戏自动更新使用。\r\n- 独立 Windows x64 开服器和 Linux x64/glibc 开服器。Linux 解压后运行 ./manage.sh。\r\n- [安卓版 ARM64 APK（夸克网盘）](https://pan.quark.cn/s/7b98d60e6ce2?pwd=Jd1Z)，采用手动覆盖更新。\r\n- 附件 SHA-256 见 SHA256SUMS.txt。游戏、安卓与开服器联机时请使用相同版本。\r\n\r\nGood哥制作 · 非官方、非商业的独立个人作品 · 免费提供，禁止售卖。素材权利与鸣谢见公开 README。\r\n",
     "assets": [
       {
+        "name": "xiyousha_0.14.1_x64-setup.exe",
+        "size": 267575155,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.1/xiyousha_0.14.1_x64-setup.exe"
+      },
+      {
+        "name": "xiyousha_0.14.1_x64-setup.exe.sig",
+        "size": 440,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.1/xiyousha_0.14.1_x64-setup.exe.sig"
+      },
+      {
+        "name": "xiyousha-server_0.14.1_x64-setup.exe",
+        "size": 49900110,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.1/xiyousha-server_0.14.1_x64-setup.exe"
+      },
+      {
         "name": "latest.json",
-        "size": 1913,
-        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/latest.json"
+        "size": 5427,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.1/latest.json"
       },
       {
         "name": "SHA256SUMS.txt",
-        "size": 488,
-        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/SHA256SUMS.txt"
-      },
-      {
-        "name": "xiyousha-server_0.14.0_linux_x64.tar.gz",
-        "size": 44710973,
-        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/xiyousha-server_0.14.0_linux_x64.tar.gz"
-      },
-      {
-        "name": "xiyousha-server_0.14.0_x64-setup.exe",
-        "size": 50001060,
-        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/xiyousha-server_0.14.0_x64-setup.exe"
-      },
-      {
-        "name": "xiyousha_0.14.0_x64-setup.exe",
-        "size": 266699055,
-        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/xiyousha_0.14.0_x64-setup.exe"
-      },
-      {
-        "name": "xiyousha_0.14.0_x64-setup.exe.sig",
-        "size": 440,
-        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.0/xiyousha_0.14.0_x64-setup.exe.sig"
+        "size": 381,
+        "browser_download_url": "https://github.com/zxz0119/xiyousha-desktop/releases/download/v0.14.1/SHA256SUMS.txt"
       }
     ]
   }

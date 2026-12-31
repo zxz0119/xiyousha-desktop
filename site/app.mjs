@@ -1,4 +1,4 @@
-import {normalizeReleases} from './releases.mjs?v=20261020-release-0138';
+import {normalizeReleases} from './releases.mjs?v=20270101-0141-live';
 const repo='https://github.com/zxz0119/xiyousha-desktop',api='https://api.github.com/repos/zxz0119/xiyousha-desktop/releases';
 const quark='https://pan.quark.cn/s/7b98d60e6ce2?pwd=Jd1Z';
 const baidu='https://pan.baidu.com/s/1rlzYJXWVPsedy3AmKneXeQ?pwd=m3ma';
@@ -32,24 +32,37 @@ function date(value){
 function revealHash(){if(!location.hash.startsWith('#release-')&&!location.hash.startsWith('#mobile-release-'))return;const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target){target.open=true;target.scrollIntoView({block:'start'});}}
 function render(input){
   const releases=normalizeReleases(input);if(!releases.length)return false;
-  const list=$('#release-list');list.replaceChildren();
+  const [major,minor,patch]=releases[0].tag.replace(/^v/,'').split('.').map(Number);
+  const preview=major===0&&(minor<14||(minor===14&&patch<1));
+  const list=$('#release-list'),draft=list.querySelector('#release-v0\\.14\\.1');
+  const opened=new Set([...list.querySelectorAll('details[open]')].map(x=>x.id));
+  if(preview)return false;
+
+  else list.replaceChildren();
+  list.dataset.preview=String(preview);
   releases.forEach((release,index)=>{
-    const card=el('details',undefined,'release-card');card.id='release-'+release.tag;
-    const summary=el('summary'),title=el('span',undefined,'release-title');title.append(el('strong',release.tag));if(index===0)title.append(el('span','最新正式版','latest-badge'));
+    const card=el('details',undefined,'release-card');card.id='release-'+release.tag;card.open=opened.has(card.id);
+    const summary=el('summary'),title=el('span',undefined,'release-title');title.append(el('strong',release.tag));if(index===0)title.append(el('span',preview?'当前公开版':'最新正式版','latest-badge'));
     summary.append(title,el('span',date(release.date),'release-date'));card.append(summary);
     const content=el('div',undefined,'release-content');content.append(notes(release.body));
     const actions=el('div',undefined,'release-actions');
     if(release.installer)actions.append(link('下载此版安装包 ↓',release.installer.url,'button button-primary'));
     if(release.serverInstaller)actions.append(link('下载Windows开服器 ↓',release.serverInstaller.url,'button'));
-    if(release.linuxServer)actions.append(link('下载Linux开服器 ↓',release.linuxServer.url,'button'));
-    actions.append(link('夸克备用下载 ↗',quark,'button'),link('百度备用下载 ↗',baidu,'button'),link('GitHub 发布页 ↗',release.url,'button'));
+    if(release.linuxServer)actions.append(link('Linux 开服器 ↓',release.linuxServer.url,'button'));
+    actions.append(link('夸克备用下载 ↗',quark,'button'),link('百度历史备份 ↗',baidu,'button'),link('GitHub 发布页 ↗',release.url,'button'));
     const permalink=el('a','本版直达链接','button');permalink.href='#'+card.id;actions.append(permalink);
     content.append(actions);card.append(content);list.append(card);
   });
-  const latest=releases[0];$('#latest-version').textContent=latest.tag+' · 正式版';$('#latest-size').textContent=latest.installer?`约 ${(latest.installer.size/1024/1024).toFixed(1)} MiB`:'';
+  if(preview){revealHash();return true;}
+  const latest=releases[0];
+  $('#desktop-panel .edition-state').textContent='正式发布';
+  $('#latest-download').textContent=latest.installer?'Windows 游戏 ↓':'查看正式发布 ↗';
+  $('#server-edition').textContent='开服器请与玩家使用相同版本。';
+  for(const [name,asset,id] of [['Windows',latest.serverInstaller,'#latest-server-download'],['Linux',latest.linuxServer,'#latest-linux-download']]){
+    const button=$(id);if(!button)continue;button.href=asset?.url??latest.url;button.textContent=asset?name+' 开服器 '+latest.tag+' ↓':name+' · 查看发布页 ↗';
+  }
+  $('#latest-version').textContent=latest.tag+' · 正式版';$('#latest-size').textContent=latest.installer?`约 ${(latest.installer.size/1024/1024).toFixed(1)} MiB`:'';
   $('#latest-download').href=latest.installer?.url??latest.url;$('#latest-notes').href='#release-'+latest.tag;
-  if(latest.serverInstaller&&$('#latest-server-download')){$('#latest-server-download').href=latest.serverInstaller.url;$('#latest-server-download').textContent='下载开服器 '+latest.tag+' ↓';}
-  if(latest.linuxServer&&$('#latest-linux-download')){$('#latest-linux-download').href=latest.linuxServer.url;$('#latest-linux-download').textContent='下载Linux开服器 '+latest.tag+' ↓';}
   revealHash();return true;
 }
 async function json(url){const response=await fetch(url,{signal:AbortSignal.timeout(10000),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('request failed');return response.json();}
@@ -73,8 +86,8 @@ async function updates(){
   try{available=render(await json(new URL('releases.json',import.meta.url)));if(available)$('#release-status').textContent='已加载发布记录，正在检查最新变化…';}catch{}
   try{
     const live=await json(api+'?per_page=100');if(!render(live))throw new Error('no releases');
-    $('#release-status').textContent='更新内容同步自 GitHub 正式发布。';
-  }catch{$('#release-status').textContent=available?'暂时无法刷新，当前显示已保存的发布记录。':'暂时无法读取更新记录，请通过下方 GitHub 发布页查看。';}
+    $('#release-status').textContent=$('#release-list').dataset.preview==='true'?'新年版更新记录已加载。':'更新内容同步自 GitHub 正式发布。';
+  }catch{$('#release-status').textContent=available?($('#release-list').dataset.preview==='true'?'当前显示本地保存的发布说明。':'暂时无法刷新，当前显示已保存的发布记录。'):'当前显示 0.14.1 新年版说明。';}
 }
 document.addEventListener('click',async event=>{
   const shot=event.target.closest('[data-image]');if(shot){$('#image-title').textContent=shot.dataset.title;$('#large-image').src=shot.dataset.image;$('#large-image').alt=shot.dataset.title;$('#original-image').href=shot.dataset.image;$('#image-dialog').showModal();}
